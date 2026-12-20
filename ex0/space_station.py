@@ -23,12 +23,16 @@ class SpaceStation(BaseModel):
     crew_size: int = Field(ge=0, le=20)
     power_level: float = Field(ge=0, le=100)
     oxygen_level: float = Field(ge=0, le=100)
-    last_maintenance: datetime = Field()
+    last_maintenance: datetime = Field(default_factory=datetime.now)
     is_operational: bool = Field(default=True)
-    notes: str | None = Field(max_length=200)
+    notes: str | None = Field(default=None, max_length=200)
 
     def display(self) -> str:
         """Displays The Fields"""
+
+        res: str = "Operational"
+        if (not self.is_operational):
+            res = "Not Operational"
 
         return (
             f"ID: {self.station_id}\n"
@@ -36,7 +40,7 @@ class SpaceStation(BaseModel):
             f"Crew: {self.crew_size} people\n"
             f"Power: {self.power_level}%\n"
             f"Oxygen: {self.oxygen_level}%\n"
-            f"Status: {self.notes}"
+            f"Status: {res}"
         )
 
 
@@ -50,8 +54,6 @@ def main() -> None:
         crew_size=6,
         power_level=85.5,
         oxygen_level=92.3,
-        last_maintenance=datetime.now(),
-        notes="Operational"
     )
     print(space_station1.display())
     print("========================================")
@@ -63,8 +65,6 @@ def main() -> None:
             crew_size=21,
             power_level=85.5,
             oxygen_level=92.3,
-            last_maintenance=datetime.now(),
-            notes="Operational"
         )
         print(space_station2)
 
