@@ -1,7 +1,7 @@
 from datetime import datetime
 
 try:
-    from pydantic import BaseModel, Field
+    from pydantic import BaseModel, Field, ValidationError
 
 except ImportError:
     print("please install pydantic")
@@ -9,6 +9,14 @@ except ImportError:
 
 
 class SpaceStation(BaseModel):
+    """SpaceStation is now a pydantic class as it inherits from BaseModel,
+
+        __init__ and __str__ and other methods its class attributes are init,
+
+        by BaseModel __init__ its attributes are rules are custumized by Field,
+
+        like range, size, default value etc.
+    """
 
     station_id: str = Field(min_length=3, max_length=10)
     name: str = Field(min_length=1, max_length=50)
@@ -20,6 +28,7 @@ class SpaceStation(BaseModel):
     notes: str | None = Field(max_length=200)
 
     def display(self) -> str:
+        """Displays The Fields"""
 
         return (
             f"ID: {self.station_id}\n"
@@ -46,7 +55,9 @@ def main() -> None:
     )
     print(space_station1.display())
     print("========================================")
-    space_station2 = SpaceStation(
+    try:
+        print("Expected validation error:")
+        space_station2 = SpaceStation(
             station_id="SS001",
             name="International Space Station",
             crew_size=21,
@@ -55,6 +66,10 @@ def main() -> None:
             last_maintenance=datetime.now(),
             notes="Operational"
         )
+        print(space_station2)
+
+    except ValidationError as e:
+        print(e)
 
 
 if (__name__ == "__main__"):
