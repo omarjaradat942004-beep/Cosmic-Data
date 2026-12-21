@@ -15,7 +15,7 @@ class SpaceStation(BaseModel):
 
         by BaseModel __init__ its attributes are rules are custumized by Field,
 
-        like range, size, default value etc. 
+        like range, size, default value etc.
     """
 
     station_id: str = Field(min_length=3, max_length=10)
