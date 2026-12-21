@@ -1,6 +1,7 @@
 from datetime import datetime
 from enum import Enum
 from typing import Self
+from sys import exit
 
 try:
     from pydantic import BaseModel, Field, ValidationError, model_validator
@@ -8,6 +9,7 @@ try:
 except ImportError:
     print("please install pydantic")
     print("use the command: pip install pydantic")
+    exit(1)
 
 
 class ContactType(Enum):
