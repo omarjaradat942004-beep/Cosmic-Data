@@ -67,7 +67,7 @@ class AlienContact(BaseModel):
         return (self)
 
     def display(self) -> str:
-        """Displays The Fields"""
+        """Returns The Fields and display them"""
         return (
                 f"ID: {self.contact_id}\n"
                 f"Type: {self.contact_type.value}\n"

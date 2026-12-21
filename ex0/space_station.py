@@ -15,7 +15,7 @@ class SpaceStation(BaseModel):
 
         by BaseModel __init__ its attributes are rules are custumized by Field,
 
-        like range, size, default value etc.
+        like range, size, default value etc. 
     """
 
     station_id: str = Field(min_length=3, max_length=10)
@@ -28,7 +28,7 @@ class SpaceStation(BaseModel):
     notes: str | None = Field(default=None, max_length=200)
 
     def display(self) -> str:
-        """Displays The Fields"""
+        """Returns The Fields and display them"""
 
         res: str = "Operational"
         if (not self.is_operational):
